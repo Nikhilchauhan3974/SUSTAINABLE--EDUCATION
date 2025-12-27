@@ -1,0 +1,379 @@
+/* Professional Register Page Styles */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #4caf50, #2d9c6a, #1b5e20);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.register-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    padding: 40px;
+    width: 100%;
+    max-width: 460px;
+    animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.register-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4caf50, #2d9c6a, #4caf50);
+    border-radius: 16px 16px 0 0;
+}
+
+.register-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: block;
+    transition: transform 0.3s ease;
+    border: 3px solid #2d9c6a;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-logo:hover {
+    transform: scale(1.05);
+}
+
+.auth-header h2 {
+    color: #1b5e20;
+    font-size: 28px;
+    margin: 15px 0 10px;
+    font-weight: 600;
+}
+
+.auth-header p {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+}
+
+.register-form {
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2d9c6a;
+    box-shadow: 0 0 0 3px rgba(45, 156, 106, 0.2);
+    background-color: #fff;
+    transform: translateY(-2px);
+}
+
+input.error {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+    background-color: #fdf0f0;
+}
+
+input.success {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+    background-color: #f0f9f2;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 6px;
+    display: none;
+    font-weight: 500;
+    padding-left: 2px;
+}
+
+.error-message.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.shake {
+    animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+    20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    text-decoration: none;
+    color: white;
+    background-color: #2d9c6a;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(45, 156, 106, 0.3);
+}
+
+.btn:hover {
+    background-color: #247a54;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(45, 156, 106, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(45, 156, 106, 0.3);
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #2d9c6a, #247a54);
+    border: none;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #247a54, #1b5e20);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(45, 156, 106, 0.4);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: #2d9c6a;
+    border: 2px solid #2d9c6a;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 5px;
+}
+
+.secondary-btn:hover {
+    background-color: #2d9c6a;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(45, 156, 106, 0.3);
+}
+
+.form-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.form-footer a {
+    display: inline-block;
+    color: #2d9c6a;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 10px 5px;
+    transition: all 0.3s ease;
+}
+
+.form-footer a:hover {
+    color: #1b5e20;
+    text-decoration: underline;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: auto;
+    margin: 4px 0 0 0;
+}
+
+.terms-link {
+    color: #2d9c6a;
+    text-decoration: none;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* Password visibility toggle */
+.password-field {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #7f8c8d;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.password-toggle:hover {
+    color: #2d9c6a;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .register-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .auth-logo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .auth-header h2 {
+        font-size: 24px;
+    }
+    
+    input, select {
+        padding: 12px;
+    }
+    
+    .btn {
+        padding: 12px;
+    }
+}
+
+/* Animation for form elements */
+.form-group {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.5s forwards;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.6s; }
+.form-group:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes slideInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Strength indicator */
+.strength-meter {
+    height: 5px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.strength-meter-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strength-weak { background-color: #e74c3c; }
+.strength-medium { background-color: #f39c12; }
+.strength-strong { background-color: #27ae60; }
+
+.strength-text {
+    font-size: 12px;
+    margin-top: 4px;
+    color: #7f8c8d;
+}

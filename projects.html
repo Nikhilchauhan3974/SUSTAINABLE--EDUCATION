@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - EcoLearn</title>
+    <link rel="stylesheet" href="project2.css">
+    <style>
+        /* Professional Projects Page Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2d9c6a, #1b5e20, #4caf50);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #2d9c6a, #4caf50);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .hero-section h1 {
+            color: white;
+            font-size: 3rem;
+            margin: 0 0 20px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-section p {
+            color: #e0f7fa;
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2d9c6a, #4caf50);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            color: #1b5e20;
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+
+        .project-duration {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2d9c6a;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-level {
+            display: inline-block;
+            background: #2d9c6a;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            background-color: #2d9c6a;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(45, 156, 106, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #247a54;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(45, 156, 106, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #2d9c6a;
+            border: 2px solid #2d9c6a;
+        }
+
+        .btn-outline:hover {
+            background-color: #2d9c6a;
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 60px 0 40px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #2d9c6a);
+            border-radius: 2px;
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: white;
+            color: #2d9c6a;
+            border-color: #2d9c6a;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <h1>🌿 EcoLearn</h1>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="lessons.html" class="nav-link">Lessons</a>
+                <a href="projects.html" class="nav-link active">Projects</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="projects-container">
+        <section class="hero-section">
+            <h1>Sustainability Projects</h1>
+            <p>Hands-on projects to help you implement sustainable practices in your daily life. Choose a project that matches your skill level and interests.</p>
+        </section>
+
+        <div class="project-filters">
+            <button class="filter-btn active">All Projects</button>
+            <button class="filter-btn">Beginner</button>
+            <button class="filter-btn">Intermediate</button>
+            <button class="filter-btn">Advanced</button>
+            <button class="filter-btn">Energy</button>
+            <button class="filter-btn">Waste</button>
+        </div>
+
+        <h2 class="section-title">Featured Projects</h2>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="pimg1.jpg" alt="Home Garden" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Home Garden</h3>
+                    <span class="project-duration">2–4 weeks</span>
+                    <span class="project-level">Beginner</span>
+                    <p class="project-description">
+                        Discover how to create and nurture a sustainable home garden, growing fresh vegetables, herbs, and flowers that enhance your ecological footprint.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="pimg2.jpg" alt="Solar Panel Installation" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Solar Panel Installation</h3>
+                    <span class="project-duration">1 week</span>
+                    <span class="project-level">Intermediate</span>
+                    <p class="project-description">
+                        Learn how to install solar panels at home to reduce electricity costs and environmental impact.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="pimg3.jpg" alt="Rainwater Harvesting" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Rainwater Harvesting</h3>
+                    <span class="project-duration">3–5 days</span>
+                    <span class="project-level">Beginner</span>
+                    <p class="project-description">
+                        Set up a system to collect and store rainwater for garden irrigation and household use.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="img4.jpg" alt="Energy Audit" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Energy Audit</h3>
+                    <span class="project-duration">1 week</span>
+                    <span class="project-level">Intermediate</span>
+                    <p class="project-description">
+                        Learn to conduct an energy audit for your home or workplace and identify opportunities for reducing energy consumption.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="image2.jpg" alt="Composting System" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Composting System</h3>
+                    <span class="project-duration">Ongoing</span>
+                    <span class="project-level">Beginner</span>
+                    <p class="project-description">
+                        Create a composting system to turn organic waste into nutrient-rich soil amendment.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="pimg4.jpg" alt="Green Roof" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Green Roof</h3>
+                    <span class="project-duration">2–3 weeks</span>
+                    <span class="project-level">Advanced</span>
+                    <p class="project-description">
+                        Install a green roof system to improve insulation, reduce stormwater runoff, and create urban habitat.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Advanced Projects</h2>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="pimg5.jpg" alt="Zero Waste Challenge" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Zero Waste Challenge</h3>
+                    <span class="project-duration">1 week</span>
+                    <span class="project-level">Advanced</span>
+                    <p class="project-description">
+                        Take part in a challenge to minimize daily waste and adopt sustainable habits for a healthier planet.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="pimg1.jpg" alt="Community Solar Garden" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Community Solar Garden</h3>
+                    <span class="project-duration">6–8 weeks</span>
+                    <span class="project-level">Advanced</span>
+                    <p class="project-description">
+                        Collaborate with neighbors to develop a shared solar energy system that benefits the entire community.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="pimg2.jpg" alt="Urban Permaculture" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">Urban Permaculture</h3>
+                    <span class="project-duration">3–4 months</span>
+                    <span class="project-level">Advanced</span>
+                    <p class="project-description">
+                        Design and implement sustainable food systems that work in urban environments.
+                    </p>
+                    <div class="project-actions">
+                        <a href="#" class="btn">Start Project</a>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🌿 EcoLearn</h3>
+                <p>Empowering individuals to create a sustainable future through education and action.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lessons.html">Lessons</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: info@ecolearn.com</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 EcoLearn — Educating for a sustainable future.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Add filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // In a real implementation, you would filter the projects here
+            });
+        });
+    </script>
+</body>
+</html>

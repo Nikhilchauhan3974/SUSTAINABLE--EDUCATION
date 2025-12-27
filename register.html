@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EcoLearn</title>
+    <link rel="stylesheet" href="project2.css">
+    <style>
+        /* Simple Register Page Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4caf50, #2d9c6a, #1b5e20);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #2d9c6a, #4caf50);
+            border-radius: 16px 16px 0 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #1b5e20;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #2d9c6a;
+            box-shadow: 0 0 0 3px rgba(45, 156, 106, 0.2);
+            background-color: #fff;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #7f8c8d;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .password-toggle:hover {
+            color: #2d9c6a;
+        }
+
+        .strength-meter {
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-meter-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .strength-weak { background-color: #e74c3c; }
+        .strength-medium { background-color: #f39c12; }
+        .strength-strong { background-color: #27ae60; }
+
+        .strength-text {
+            font-size: 12px;
+            margin-top: 4px;
+            color: #7f8c8d;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .checkbox-group input {
+            margin-top: 4px;
+        }
+
+        .checkbox-group a {
+            color: #2d9c6a;
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4caf50, #2d9c6a);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #3d8b40, #247a54);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #2d9c6a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+            
+            .form-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="form-header">
+            <h2>Create Account</h2>
+            <p>Join our community of sustainability learners</p>
+        </div>
+        
+        <form id="registerForm" action="project2.html" method="post">
+            <div class="input-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" class="input-field" placeholder="Enter your full name" required>
+                <div class="error-message" id="name-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email address" required>
+                <div class="error-message" id="email-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" class="input-field" placeholder="Create a strong password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('password')">👁️</button>
+                </div>
+                <div class="error-message" id="password-error"></div>
+                <div class="strength-meter">
+                    <div class="strength-meter-fill" id="strength-meter-fill"></div>
+                </div>
+                <div class="strength-text" id="strength-text"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="password-container">
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="input-field" placeholder="Confirm your password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">👁️</button>
+                </div>
+                <div class="error-message" id="confirmPassword-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="interests">Sustainability Interests</label>
+                <select id="interests" name="interests" class="input-field" required>
+                    <option value="">Select your primary interest</option>
+                    <option value="renewable-energy">Renewable Energy</option>
+                    <option value="climate-change">Climate Change</option>
+                    <option value="water-conservation">Water Conservation</option>
+                    <option value="waste-management">Waste Management</option>
+                    <option value="sustainable-living">Sustainable Living</option>
+                </select>
+                <div class="error-message" id="interests-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="experience">Experience Level</label>
+                <select id="experience" name="experience" class="input-field" required>
+                    <option value="">Select your experience level</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+                <div class="error-message" id="experience-error"></div>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a></label>
+                <div class="error-message" id="terms-error"></div>
+            </div>
+            
+            <button type="submit" class="register-btn">Create Account</button>
+            
+            <div class="divider">or</div>
+            
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleButton = passwordField.parentNode.querySelector('.password-toggle');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleButton.textContent = '🙈';
+            } else {
+                passwordField.type = 'password';
+                toggleButton.textContent = '👁️';
+            }
+        }
+
+        // Password strength calculation
+        function calculatePasswordStrength(password) {
+            let strength = 0;
+            const checks = {
+                length: password.length >= 8,
+                lowercase: /[a-z]/.test(password),
+                uppercase: /[A-Z]/.test(password),
+                numbers: /[0-9]/.test(password),
+                special: /[^A-Za-z0-9]/.test(password)
+            };
+            
+            Object.values(checks).forEach(check => {
+                if (check) strength++;
+            });
+            
+            let strengthLevel = 'weak';
+            let strengthText = 'Weak';
+            
+            if (strength >= 4) {
+                strengthLevel = 'strong';
+                strengthText = 'Strong';
+            } else if (strength >= 2) {
+                strengthLevel = 'medium';
+                strengthText = 'Medium';
+            }
+            
+            return { level: strengthLevel, text: strengthText, score: strength };
+        }
+
+        // Update password strength indicator
+        function updatePasswordStrength(password) {
+            const strengthFill = document.getElementById('strength-meter-fill');
+            const strengthText = document.getElementById('strength-text');
+            
+            if (!strengthFill || !strengthText) return;
+            
+            const strength = calculatePasswordStrength(password);
+            
+            // Update strength meter
+            const width = password.length === 0 ? 0 : (strength.score / 5) * 100;
+            strengthFill.style.width = width + '%';
+            
+            // Update classes
+            strengthFill.className = 'strength-meter-fill';
+            if (strength.level === 'weak') {
+                strengthFill.classList.add('strength-weak');
+            } else if (strength.level === 'medium') {
+                strengthFill.classList.add('strength-medium');
+            } else if (strength.level === 'strong') {
+                strengthFill.classList.add('strength-strong');
+            }
+            
+            // Update text
+            strengthText.textContent = strength.text;
+            strengthText.className = 'strength-text';
+            if (strength.level === 'weak') {
+                strengthText.classList.add('strength-weak');
+            } else if (strength.level === 'medium') {
+                strengthText.classList.add('strength-medium');
+            } else if (strength.level === 'strong') {
+                strengthText.classList.add('strength-strong');
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const interests = document.getElementById('interests').value;
+            const experience = document.getElementById('experience').value;
+            const terms = document.getElementById('terms').checked;
+            
+            let isValid = true;
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('show');
+            });
+            
+            // Validate full name
+            if (!fullName) {
+                document.getElementById('name-error').textContent = 'Full name is required';
+                document.getElementById('name-error').classList.add('show');
+                isValid = false;
+            } else if (fullName.length < 2) {
+                document.getElementById('name-error').textContent = 'Name must be at least 2 characters';
+                document.getElementById('name-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                document.getElementById('email-error').textContent = 'Email is required';
+                document.getElementById('email-error').classList.add('show');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('email-error').textContent = 'Please enter a valid email address';
+                document.getElementById('email-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password) {
+                document.getElementById('password-error').textContent = 'Password is required';
+                document.getElementById('password-error').classList.add('show');
+                isValid = false;
+            } else if (password.length < 8) {
+                document.getElementById('password-error').textContent = 'Password must be at least 8 characters';
+                document.getElementById('password-error').classList.add('show');
+                isValid = false;
+            } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])/.test(password)) {
+                document.getElementById('password-error').textContent = 'Password must contain uppercase, lowercase, and number';
+                document.getElementById('password-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate confirm password
+            if (!confirmPassword) {
+                document.getElementById('confirmPassword-error').textContent = 'Please confirm your password';
+                document.getElementById('confirmPassword-error').classList.add('show');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById('confirmPassword-error').textContent = 'Passwords do not match';
+                document.getElementById('confirmPassword-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate interests
+            if (!interests) {
+                document.getElementById('interests-error').textContent = 'Please select your sustainability interests';
+                document.getElementById('interests-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate experience
+            if (!experience) {
+                document.getElementById('experience-error').textContent = 'Please select your experience level';
+                document.getElementById('experience-error').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate terms
+            if (!terms) {
+                document.getElementById('terms-error').textContent = 'You must agree to the terms and conditions';
+                document.getElementById('terms-error').classList.add('show');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                alert('Registration successful! Welcome to EcoLearn!');
+                this.submit();
+            }
+        });
+
+        // Real-time password strength update
+        document.getElementById('password').addEventListener('input', function() {
+            updatePasswordStrength(this.value);
+        });
+    </script>
+</body>
+</html>
